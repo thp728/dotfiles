@@ -58,7 +58,7 @@ I run many agent threads in parallel and come back to each one cold, having forg
 - When I say "note this" in any thread, add it as one line under `## Capture` in today's daily note in the vault (`{{ .notesDaily }}/<YYYY-MM-DD>.md`), with the project name and the thread's link. If today's note doesn't exist yet, create it as that folder's `AGENTS.md` describes.
 {{- end }}
 {{- if .notesLedger }}
-- When a thread finishes a piece of work that counts as a contribution (a PR review, an analysis, a design, production support such as an incident, RCA or support ticket, research, or a knowledge share), ask me once whether to log it. If I say yes, add a row to `{{ .notesLedger }}` in the vault, as its header describes.
+- When a thread in a work project finishes a piece of work that counts as a contribution (a PR review, an analysis, a design, production support such as an incident, RCA or support ticket, research, or a knowledge share), ask me once whether to log it. If I say yes, add a row to `{{ .notesLedger }}` in the vault, as its header describes. The ledger holds work contributions only, so never offer it for personal projects such as Life OS or dotfiles.
 {{- end }}
 {{- if .notesSeeds }}
 - When work in any thread turns up something worth a public post (a general engineering lesson, a measured result, a design or creative-coding piece), say so in one line at the end of the reply. If I say yes, add it to `{{ .notesSeeds }}` in the vault, as that folder's `AGENTS.md` describes.
