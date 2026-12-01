@@ -27,7 +27,7 @@ brew "git"
 brew "gitleaks"
 brew "mise"
 brew "uv"
-cask "codex" if OS.mac?
+# Codex comes from mise's npm backend, in home/private_dot_config/mise/config.toml.tmpl.
 # Linux machines are personal ones.
 cask "claude-code" if OS.linux?
 brew "opencode" if OS.linux?

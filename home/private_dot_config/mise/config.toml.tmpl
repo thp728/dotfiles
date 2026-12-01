@@ -16,8 +16,9 @@ pnpm = "12.16.1"
 # through an agent that's already signed in.
 "npm:backpass" = "0.1.44"
 "npm:acpx" = "0.21.1"
-{{- if not .work }}
-# Codex for personal machines. A work machine gets it from its own setup. Claude Code comes from the
-# Brewfile, since its npm package needs an install script that mise's npm installer skips.
-"npm:@openai/codex" = "0.167.0"
-{{- end }}
+# Codex comes from npm rather than Homebrew's cask, whose GitHub release download runs at about
+# 320 KB/s behind the work VPN against npm's 22 MB/s, so a cask update took 10 minutes. It's
+# "latest" so T3's provider update can run `mise upgrade`; T3 offers no update for a pinned version.
+# Claude Code isn't here, since its npm package needs an install script that mise's npm installer
+# skips.
+"npm:@openai/codex" = "latest"
