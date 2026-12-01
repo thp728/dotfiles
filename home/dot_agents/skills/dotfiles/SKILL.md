@@ -23,7 +23,7 @@ T3's recurring scheduled tasks live only in T3's database, and `~/.config/t3-sch
 
 Colors live in `home/.chezmoidata/t3.toml`. Change them there, run `chezmoi apply`, then `python3 themes/editor-colors.py` for the editors. Cursor and VS Code share the keys in `home/.chezmoidata/editor.jsonc`. Change a shared key there, since a change made in an editor's settings reverts on the next apply.
 
-Commit source edits before `chezmoi add`, since its auto-commit takes every pending change. After `npx skills add`, run `chezmoi add` on the new skill folder and the lock file.
+Commit source edits before `chezmoi add`, since its auto-commit takes every pending change. After `npx skills add`, run `chezmoi add ~/.agents/.skill-lock.json`. The repo keeps only the lock; `run_onchange_after_30-skills.sh` reinstalls any missing skill from it on apply.
 
 Without a terminal, as over SSH, `chezmoi apply` waits forever on its overwrite prompt for a file changed outside chezmoi. Run `chezmoi status` first, deal with each `MM` file, then apply with `--force`.
 
