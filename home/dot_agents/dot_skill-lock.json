@@ -206,6 +206,16 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-10-29T09:51:28.952Z",
       "updatedAt": "2026-10-29T09:51:28.952Z"
+    },
+    "looped-in": {
+      "source": "thp728/looped-in",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/thp728/looped-in.git",
+      "commit": "34897233a5457ac33bacef2b330ad373308b51ad",
+      "skillPath": "skills/looped-in/SKILL.md",
+      "skillFolderHash": "ddbd4d32279309e989a76a8e047740e4fe1f5473",
+      "installedAt": "2026-12-01T10:40:10.605Z",
+      "updatedAt": "2026-12-01T10:40:10.605Z"
     }
   },
   "dismissed": {
