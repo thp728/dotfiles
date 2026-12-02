@@ -45,6 +45,7 @@ Library
 .claude/skills/*
 !.claude/skills/t3-threads
 !.claude/skills/inbox
+!.claude/skills/improvements
 !.claude/settings.json
 .claude.json
 {{- if eq .chezmoi.os "linux" }}
