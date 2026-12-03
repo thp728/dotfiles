@@ -1,6 +1,6 @@
 ---
 name: windows-lan-ssh
-description: Work on the dev's personal Windows laptop from this Mac over SSH. Use only when the dev asks to run commands, copy files or set something up on that laptop.
+description: Work on the dev's personal Windows laptop from this Mac over SSH. Use only when the dev asks to run commands, copy files or set something up on that laptop, or when handing the dev text, a brief or commands to use there.
 ---
 
 # Personal laptop over SSH
@@ -71,6 +71,17 @@ ssh personal-laptop 'Remove-Item $HOME\transfer\FILE'
 ```
 
 Done when the file is where the task needs it and `transfer` is empty again.
+
+## Hand the dev something to use on the laptop
+
+When the dev will need text on the laptop, such as a brief to paste into Codex, commands or a link, put it in a `.txt` file too, named for the task, in the `from-mac` folder on the Windows Desktop. Copy it through `transfer` as above:
+
+```sh
+scp FILE personal-laptop:transfer/
+ssh personal-laptop '$d = Join-Path ([Environment]::GetFolderPath("Desktop")) "from-mac"; New-Item -ItemType Directory -Force $d | Out-Null; Move-Item -Force $HOME\transfer\FILE $d'
+```
+
+The dev gave a standing yes for these copies on 2026-12-03, but other copies still need a yes each time. Never put secrets in these files; use `request_secret` for those. Give the file's Windows path in the reply as plain text.
 
 ## Ask the dev first
 
