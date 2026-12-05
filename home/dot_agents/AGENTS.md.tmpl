@@ -30,6 +30,7 @@ I run many agent threads in parallel and come back to each one cold, having forg
 - Broken windows: report any lint error, failing or flaky test, or visual defect you notice outside the task, with where it is. Fix it in the same change only when it's small and in a file you're already touching. Otherwise it becomes its own change.
 - Before starting several subagents or delegates at once, explain the tradeoffs and wait for my approval, unless a skill I invoked already calls for them.
 - Read large files in bounded sections. When tool output is truncated, narrow the search or line range and retrieve the missing section before drawing conclusions from it.
+- Bound the combined output of read batches, not just each file. Search first, then read matching sections within the tool's output limit.
 
 ## About me
 

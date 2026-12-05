@@ -79,6 +79,7 @@ backpass apply --no-ui
 
 - Pin the models as above. backpass's built-in defaults name older models (`gpt-5.6-luna`, `gpt-5.6-sol`) that this Codex doesn't serve. The dev chose Astra at high for both passes.
 - Keep `--jobs 2`. On 2026-11-05, four parallel jobs left one Codex session unable to start, and the run stopped before writing its proposal. Rerunning reuses cached analyses.
+- A user-scope pass takes 30 to 60 minutes. Run it in the background with the longest time limit the harness allows, and wait on it rather than polling.
 - `--include-cursor-ide` reaches Cursor's sessions, T3's Cursor threads included. Without it, backpass sees only Codex.
 - Reject reasons must be one of `wrong-evidence`, `already-covered`, `too-narrow`, `too-broad` or `disagree`, for example `backpass apply --scope user --decisions "e1=accepted e2=rejected:already-covered"`. `--decisions` and `--no-ui` can't be combined.
 - Its warning that `~/.codex/AGENTS.md` won't be updated is harmless: that file links to `~/.agents/AGENTS.md`.
