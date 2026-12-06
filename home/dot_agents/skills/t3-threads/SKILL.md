@@ -14,6 +14,13 @@ This is how the user runs work across T3 Code threads. Where a thread's own brie
 - **Cross-thread sync**: when your change reaches a folder or file that another thread owns, message that thread after your commit, even if it's settled. List the commits, files, moves and new rules. Name any uncommitted files it must leave unstaged, and ask it to update its part. If no thread owns the affected part, say so in your final report. A thread bound to a scheduled routine rereads its files on every run, so don't message it for information only: name the change in your own final report instead. Message it only when it must act, and expect the reply in that routine's thread.
 - Act on other threads only as far as the work needs: settle, archive, rename or message one only when the work calls for it. A coordinator stays unsettled until the user says otherwise.
 - **Settling** (`t3_thread_organize`, action `settle`) marks a thread as finished and takes it off the active list. Its history stays, and a new message reopens it. Settle a thread once its work is done and reported, and only if you own it or were asked to. Before you suggest settling a thread, or settle it, reread its whole transcript once for missing pieces: questions left unanswered, writes or follow-ups you promised, deferred items, and pushes or approvals still pending. Do what's yours, and list what's the user's.
+- **Finishing a session.** Before a thread reports its work done, it checks each of these and reports what it found:
+  - whether Life OS needs an update from the work, such as an owner note, a decision or a capture, proposed for the user's yes;
+  - whether the project's Todoist tasks match what happened: done ones closed, the next step dated, nothing stale or duplicated;
+  - whether the project's next session is planned, as a dated next-step task or a calendar block;
+  - every repo it touched, for uncommitted changes and unpushed commits;
+  - anything that still names a closed issue or a finished task as a blocker or next step;
+  - when it moved a rule into a shared file, such as a global instruction or a skill, whether the copy it replaced still exists, such as a project memory. Delete that copy.
 - A new top-level thread is for substantial work the user asked to start. Its brief must stand on its own: the goal, the files it owns, decisions already made, the rules it follows, and who it reports to.
 
 ## Subagents and delegates
