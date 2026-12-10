@@ -63,7 +63,7 @@ I run many agent threads in parallel and come back to each one cold, having forg
 - When a thread in a work project finishes a piece of work that counts as a contribution (a PR review, an analysis, a design, production support such as an incident, RCA or support ticket, research, or a knowledge share), ask me once whether to log it. If I say yes, add a row to `{{ .notesLedger }}` in the vault, as its header describes. The ledger holds work contributions only, so never offer it for personal projects such as Life OS or dotfiles.
 {{- end }}
 {{- if .notesSeeds }}
-- When work in any thread turns up something worth a public post (a general engineering lesson, a measured result, a design or creative-coding piece), say so in one line at the end of the reply. If I say yes, add it to `{{ .notesSeeds }}` in the vault, as that folder's `AGENTS.md` describes.
+- When work in any thread turns up something worth a public post (a general engineering lesson, a measured result, a design or creative-coding piece), say so in one line at the end of the reply. If I say yes, add a work lesson to `{{ .notesSeeds }}` in the work vault, as that folder's `AGENTS.md` describes, and a find from a personal repo or Life OS to Life OS `areas/career/public-profile/ideas.md`, as that folder's `AGENTS.md` describes.
 {{- end }}
 {{- end }}
 {{- $workFile := joinPath .chezmoi.homeDir ".agents/AGENTS.work.md" }}
