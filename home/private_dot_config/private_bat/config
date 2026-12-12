@@ -1,0 +1,2 @@
+# Use the terminal's colours, so bat follows Ghostty's T3 palette.
+--theme=ansi
