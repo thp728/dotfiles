@@ -12,8 +12,9 @@ A file is front matter (title, project, schedule, thread, runs-on, enabled) foll
 `project` is the T3 project's folder, `schedule` is the schedule_task object as JSON, and `thread` is
 `same` for a task that posts into one thread, `fresh` for one thread with a fresh session each run,
 or `new` for a new thread per run. `runs-on` is the provider instance, model, effort and permission
-mode, such as `codex gpt-6.1-sol high auto-accept-edits`. schedule_task can't set it: a task takes
-them from the thread that creates it. One-off tasks have no file.
+mode, such as `codex gpt-6.1-sol high auto-accept-edits`: the bound thread's for a task bound to one,
+the task's own for a new thread per run. schedule_task can't set it: a task takes them from the
+thread that creates it. One-off tasks have no file.
 """
 import json
 import os
@@ -30,8 +31,12 @@ def live_tasks():
     db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     rows = db.execute(
         "select t.task_id, t.title, t.prompt, t.enabled, t.schedule_json, t.thread_id, t.thread_mode,"
-        " t.model_selection_json, t.runtime_mode, p.workspace_root"
+        # A task bound to a thread runs on that thread's settings; the task's own apply only to a new
+        # thread per run.
+        " coalesce(json_extract(o.payload_json, '$.modelSelection'), t.model_selection_json),"
+        " coalesce(o.runtime_mode, t.runtime_mode), p.workspace_root"
         " from scheduled_tasks t left join projection_projects p on p.project_id = t.project_id"
+        " left join orchestration_v2_projection_threads o on o.thread_id = t.thread_id"
         " where json_extract(t.schedule_json, '$.type') != 'once'"
     ).fetchall()
     projects = dict(db.execute("select workspace_root, project_id from projection_projects"))
