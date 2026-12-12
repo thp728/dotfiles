@@ -25,7 +25,7 @@ Colors live in `home/.chezmoidata/t3.toml`. Change them there, run `chezmoi appl
 
 Commit source edits before `chezmoi add`, since its auto-commit takes every pending change. After `npx skills add`, run `chezmoi add ~/.agents/.skill-lock.json`. The repo keeps only the lock; `run_onchange_after_30-skills.sh` reinstalls any missing skill from it on apply.
 
-Without a terminal, as over SSH, `chezmoi apply` waits forever on its overwrite prompt for a file changed outside chezmoi. Run `chezmoi status` first, deal with each `MM` file, then apply with `--force`.
+Without a terminal, as over SSH, `chezmoi apply` waits forever on its overwrite prompt for a file changed outside chezmoi. Run `chezmoi status` first, deal with each `MM` file, then apply with `--force`. After a pull that changes `home/.chezmoi.toml.tmpl`, chezmoi warns to run `chezmoi init`. Over SSH, run `chezmoi init --no-tty --promptDefaults`, adding `--promptString <key>=<value>` for each new question, and compare the regenerated `chezmoi.toml` with a copy taken first.
 
 Done when the script prints `in sync`. `cz apply`, `cz diff`, `cz status` and `cz verify` run the same command against this repo and then the work repo, where one exists.
 
