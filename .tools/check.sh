@@ -11,7 +11,8 @@ for f in .tools/*.sh; do sh -n "$f"; done
 # A machine's ~/.config/gitleaks/work.toml layers its own rules on the repo's, so prefer it.
 rules="$HOME/.config/gitleaks/work.toml"
 [ -f "$rules" ] || rules=.gitleaks.toml
-gitleaks git --redact --no-banner --config "$rules" .
+# T3 keeps thread checkpoints under refs/t3; they stay on this machine, and relay pushes branches only.
+gitleaks git --redact --no-banner --config "$rules" --log-opts="--branches --tags" .
 gitleaks dir --redact --no-banner --config "$rules" .
 
 if ! out="$(chezmoi doctor)"; then printf '%s\n' "$out"; exit 1; fi
