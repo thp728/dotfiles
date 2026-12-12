@@ -8,10 +8,12 @@ them, so the files are their source and an agent in T3 applies them.
                               task out of step. Exits 1 when any is.
   t3-schedules export TITLE   print a task from T3 in the file format, to start its source file
 
-A file is front matter (title, project, schedule, thread, enabled) followed by the prompt. `project`
-is the T3 project's folder, `schedule` is the schedule_task object as JSON, and `thread` is `same`
-for a task that posts into one thread, `fresh` for one thread with a fresh session each run, or `new`
-for a new thread per run. One-off tasks have no file.
+A file is front matter (title, project, schedule, thread, runs-on, enabled) followed by the prompt.
+`project` is the T3 project's folder, `schedule` is the schedule_task object as JSON, and `thread` is
+`same` for a task that posts into one thread, `fresh` for one thread with a fresh session each run,
+or `new` for a new thread per run. `runs-on` is the provider instance, model, effort and permission
+mode, such as `codex gpt-6.1-sol high auto-accept-edits`. schedule_task can't set it: a task takes
+them from the thread that creates it. One-off tasks have no file.
 """
 import json
 import os
@@ -21,29 +23,37 @@ from pathlib import Path
 
 FILES = Path.home() / ".config/t3-schedules"
 DB = Path(os.environ.get("T3CODE_HOME", Path.home() / ".t3")) / "userdata/statev2.sqlite"
-FIELDS = ("title", "project", "schedule", "thread", "enabled")
+FIELDS = ("title", "project", "schedule", "thread", "runs-on", "enabled")
 
 
 def live_tasks():
     db = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     rows = db.execute(
-        "select t.task_id, t.title, t.prompt, t.enabled, t.schedule_json, t.thread_id, t.thread_mode, p.workspace_root"
+        "select t.task_id, t.title, t.prompt, t.enabled, t.schedule_json, t.thread_id, t.thread_mode,"
+        " t.model_selection_json, t.runtime_mode, p.workspace_root"
         " from scheduled_tasks t left join projection_projects p on p.project_id = t.project_id"
         " where json_extract(t.schedule_json, '$.type') != 'once'"
     ).fetchall()
     projects = dict(db.execute("select workspace_root, project_id from projection_projects"))
     tasks = {}
-    for task_id, title, prompt, enabled, schedule, thread_id, thread_mode, root in rows:
+    for task_id, title, prompt, enabled, schedule, thread_id, thread_mode, model, runtime, root in rows:
         tasks[title] = {
             "id": task_id,
             "title": title,
             "project": root,
             "schedule": json.loads(schedule),
             "thread": "fresh" if thread_mode == "fresh_session" else "same" if thread_id else "new",
+            "runs-on": runs_on(model, runtime),
             "enabled": bool(enabled),
             "prompt": prompt.strip(),
         }
     return tasks, projects
+
+
+def runs_on(model_json, runtime):
+    model = json.loads(model_json or "{}")
+    effort = next((o["value"] for o in model.get("options", []) if o.get("id") == "effort"), "-")
+    return f"{model.get('instanceId', '?')} {model.get('model', '?')} {effort} {runtime}"
 
 
 def read_file(path):
@@ -88,15 +98,16 @@ def check():
             out_of_step += 1
             continue
         if not h:
-            print(f"{title}: missing in T3. Create it with schedule_task:")
+            print(f"{title}: missing in T3. From a thread that runs on {w['runs-on']}, create it with schedule_task:")
         else:
-            differs = [f for f in ("project", "schedule", "thread", "enabled", "prompt") if w[f] != h[f]]
+            differs = [f for f in ("project", "schedule", "thread", "runs-on", "enabled", "prompt") if w[f] != h[f]]
             if not differs:
                 print(f"{title}: in sync")
                 continue
             print(f"{title}: differs in {', '.join(differs)}. Update it with schedule_task:")
-            if "project" in differs or "thread" in differs:
-                print("  schedule_task can't move a task to another project or thread: delete it and create it again")
+            if {"project", "thread", "runs-on"} & set(differs):
+                print("  schedule_task can't change a task's project, thread or runs-on: delete it and create it"
+                      f" again from a thread that runs on {w['runs-on']}")
         print("  " + json.dumps(schedule_task_args(w, h, projects)))
         out_of_step += 1
     print(f"{len(want)} files, {len(have)} recurring tasks in T3, {out_of_step} out of step")
@@ -111,7 +122,7 @@ def export(title):
     project = t["project"].replace(str(Path.home()), "~", 1)
     print("---")
     print(f"title: {t['title']}\nproject: {project}\nschedule: {json.dumps(t['schedule'])}")
-    print(f"thread: {t['thread']}\nenabled: {'true' if t['enabled'] else 'false'}")
+    print(f"thread: {t['thread']}\nruns-on: {t['runs-on']}\nenabled: {'true' if t['enabled'] else 'false'}")
     print("---")
     print(t["prompt"])
     return 0

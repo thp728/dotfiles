@@ -4,6 +4,7 @@ title: Monthly maintenance proposals
 project: {{ if .work }}~/repos/dotfiles-work{{ else }}{{ dir .chezmoi.sourceDir }}{{ end }}
 schedule: {"type": "interval", "everyMs": 2592000000}
 thread: new
+runs-on: claudeAgent bedrock.anthropic.claude-opus-5-5[1m] - full-access
 enabled: true
 ---
 Produce monthly maintenance proposals. Read applicable dotfiles, dotfiles-work where installed, and windows-lan-ssh instructions. Report only. Do not install, upgrade, refresh package indexes, sync/apply configuration, edit instructions, export backups, push or change schedules. Never print credentials or sensitive file contents. Use inspection commands that do not automatically refresh sources or write caches; otherwise mark the check unavailable.
@@ -11,6 +12,8 @@ Produce monthly maintenance proposals. Read applicable dotfiles, dotfiles-work w
 Inspect available package-update information for the Mac and, after one bounded laptop connection, Windows and Ubuntu/WSL. Include Homebrew, mise, Ubuntu apt, Windows winget and stable WSL as applicable. Report metadata age and unavailable checks. Tool gate, before anything else: make that laptop connection and check that Homebrew, mise, chezmoi and `t3-schedules check` answer on the Mac. If any fails, stop and do none of the run. Name each failing tool with its error and the step that fixes it, and wait for me. When I reply that it's fixed, check again and run from the top. If a tool fails later in the run, stop the same way. Never run WSL prerelease updates, and do not schedule retries.
 
 Inspect portable and work dotfiles source-versus-live drift using read-only checks. Resolve the configured source paths rather than assuming old checkout locations. Keep employer-specific paths, identifiers and configuration in work-owned sources. Propose exact changes, their owning source files, benefits, compatibility risks and validation.
+
+Then hunt for improvement opportunities across both setups: this Mac, and the laptop's Windows layer and Ubuntu. Look for live config that is broken or stale, such as paths into versioned install folders, settings that point at moved or renamed folders, and tools that are configured but no longer used. Look for clones that lag the Mac's main or hold changes not yet applied, settings that differ between machines without a recorded reason, leftover backups and dead files, slow shell startup or prompts, and claims in the dotfiles docs and checklists that the machines no longer match. Reconcile with earlier reports in these runs so a declined or pending proposal isn't raised again as new. Each proposal needs its evidence, owning source file, benefit, risk and validation.
 
 Also look for useful configuration and workflow records that exist only in live files or application state and should have a maintained source in dotfiles, as with scheduled-task definitions. Compare registered recurring tasks with their source files, including duplicate titles and reporting destinations. Distinguish task definitions from report history. For each missing-source candidate, identify the evidence, exact data worth preserving, portable versus work ownership, secrets to exclude, proposed file and restore/apply procedure. Avoid dumping application databases or transcripts, duplicating generated files, or exporting credentials. Propose additions only.
 

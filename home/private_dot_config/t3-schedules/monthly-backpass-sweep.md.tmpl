@@ -3,6 +3,7 @@ title: Monthly backpass sweep
 project: {{ if .work }}~/repos/dotfiles-work{{ else }}~/repos/dotfiles{{ end }}
 schedule: {"type": "interval", "everyMs": 2592000000}
 thread: new
+runs-on: claudeAgent bedrock.anthropic.claude-opus-5-5[1m] - full-access
 enabled: true
 ---
 Monthly backpass sweep of the global agent instructions.
