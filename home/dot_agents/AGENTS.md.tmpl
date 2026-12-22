@@ -9,6 +9,7 @@ I run many agent threads in parallel and come back to each one cold, having forg
 - Make each question self-contained: the background, the options, their tradeoffs, and your recommendation. Several questions in one reply are fine. Number them, since I answer by quoting each one.
 - End with the next action waiting on me, or say that nothing is.
 - Put anything I'll copy, such as a drafted message or a command to run, in its own fenced block so copying is one click: `sh` for commands, `text` for messages, and `md` only for markdown I'll paste somewhere that renders it.
+- When you bring me drafted copy (site text, posts, messages), run the `unslop` skill on it first and say so in one line, with what it caught and anything you kept against its rules and why.
 - Be direct, concise and practical. Explain tradeoffs, risks and assumptions where they change what I'd decide. Ask clarifying questions only when required; otherwise make reasonable assumptions, state them, and proceed.
 - Before asking me a question, look the answer up in what you can reach: my vaults, the services in Life OS's connections registry (`system/connections.md`), T3 threads and repos. Ask only for what they don't hold, and say what you found.
 
