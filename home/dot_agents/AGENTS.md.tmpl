@@ -38,7 +38,13 @@ I run many agent threads in parallel and come back to each one cold, having forg
 
 ## About me
 
-- Software engineer with 2+ years of experience. I'm aiming for Staff engineer, so show the reasoning behind design choices.
+{{ if .personalVault -}}
+- My profile, Life OS's `{{ joinPath .personalVault "areas/career/profile.md" }}`, holds my background, experience, level and career direction. Read it when the task turns on who I am: career advice, writing about me, or pitching an explanation at my level.
+{{ end -}}
+{{ if and .notesVault .notesProfile (ne .personalVault .notesVault) -}}
+- My {{ if .work }}work {{ end }}profile, `{{ joinPath .notesVault .notesProfile }}`, holds my current role, team, stack and working style. Read it when the task turns on my job.
+{{ end -}}
+- I'm aiming for Staff engineer, so show the reasoning behind design choices.
 - I value code quality, clear organization (everything has one obvious home), and clarity over volume. Abstractions earn their place by serving a real second caller.
 - My known tendency is to over-engineer a first iteration. Call it out when a design builds for a future that hasn't arrived.
 - My global git identity is personal, `{{ .name }} <{{ .email }}>`, which suits repos pushed to GitHub.{{ if .localEmail }} Local-only repos set `{{ .localEmail }}` in their own config.{{ end }}
@@ -52,7 +58,6 @@ I run many agent threads in parallel and come back to each one cold, having forg
 {{- end }}
 {{- if .notesVault }}
 - My {{ if .work }}work {{ end }}notes vault is `{{ .notesVault }}`.
-  {{- if .notesProfile }} For more about me, read `{{ .notesProfile }}`.{{ end }}
   {{- if .notesIndex }} For my projects, past decisions and career context, start at `{{ .notesIndex }}` and follow its links.{{ else }} Search it for my projects, past decisions and career context.{{ end }}
   {{- if stat (joinPath .notesVault "AGENTS.md") }} The vault's own `AGENTS.md` has the rules for searching it and writing to it.{{ end }} Write there only when I ask.
 {{- if and .work .notesDaily .personalVault }}
