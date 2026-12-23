@@ -4,7 +4,9 @@
 set -euo pipefail
 shopt -s inherit_errexit 2>/dev/null || true
 
-self="$HOME/.agents/skills/laptop-handoff/handoff.sh"
+# The laptop's copy, written for the far end: PowerShell leaves a single-quoted $HOME alone, so
+# Ubuntu's shell expands it. A bare ~ would become the Windows home first.
+remote_self="'\$HOME/.agents/skills/laptop-handoff/handoff.sh'"
 
 usage() {
   cat <<'EOF'
@@ -39,7 +41,7 @@ cmd=${1:-help}
 # so a note with spaces or quotes survives PowerShell and wsl.exe on the way.
 if [ "$(uname)" = Darwin ] && [[ $cmd != send && $cmd != wait && $cmd != help ]]; then
   printf '%s\0' "$@" | ssh -o ConnectTimeout=10 -o ServerAliveInterval=15 -o ServerAliveCountMax=2 \
-    personal-laptop "wsl -d Ubuntu --shell-type login -- $self --stdin-args"
+    personal-laptop "wsl -d Ubuntu --shell-type login -- $remote_self --stdin-args"
   exit
 fi
 if [ "$cmd" = --stdin-args ]; then
@@ -125,7 +127,10 @@ case $cmd in
     # Called by send: move a handoff from the transfer folder into from-mac.
     n=$(name_of "${2:-}")
     [ -f "$transfer/$n.txt" ] || die "$n.txt isn't in $transfer"
-    [ ! -e "$dir/$n.txt" ] || die "$n.txt is already in $dir; pick another name"
+    if [ -e "$dir/$n.txt" ]; then
+      rm -rf "${transfer:?}/$n.txt" "${transfer:?}/$n"
+      die "$n.txt is already in $dir; pick another name"
+    fi
     mkdir -p "$dir"
     mv "$transfer/$n.txt" "$dir/"
     [ ! -d "$transfer/$n" ] || mv "$transfer/$n" "$dir/"
@@ -153,6 +158,7 @@ case $cmd in
     gitleaks dir --redact --no-banner --config "$rules" "$stage" >&2 ||
       die "the work-content scan found something above, so nothing was copied. Show the dev the finding."
     echo "work-content scan clean: $n.txt, attachments: $#"
+    ! "$0" status "$n" >/dev/null 2>&1 || die "$n is already in from-mac; pick another name"
     scp -q -r "$stage"/* personal-laptop:transfer/
     "$0" accept "$n"
     ;;
