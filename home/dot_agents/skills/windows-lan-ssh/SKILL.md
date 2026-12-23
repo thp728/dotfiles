@@ -1,6 +1,6 @@
 ---
 name: windows-lan-ssh
-description: Work on the dev's personal Windows laptop from this Mac over SSH. Use only when the dev asks to run commands, copy files or set something up on that laptop, or when handing the dev text, a brief or commands to use there.
+description: Work on the dev's personal Windows laptop from this Mac over SSH. Use only when the dev asks to run commands, copy files or set something up on that laptop, or when handing the dev text or commands to use there.
 ---
 
 # Personal laptop over SSH
@@ -74,7 +74,7 @@ Done when the file is where the task needs it and `transfer` is empty again.
 
 ## Hand the dev something to use on the laptop
 
-When the dev will need text on the laptop, such as a brief to paste into Codex, commands or a link, put it in a `.txt` file too, named for the task, in the `from-mac` folder on the Windows Desktop. Copy it through `transfer` as above:
+Work for an agent on the laptop goes through the `laptop-handoff` skill instead. When the dev will need text on the laptop, such as commands or a link, put it in a `.txt` file too, named for the task, in the `from-mac` folder on the Windows Desktop. Copy it through `transfer` as above:
 
 ```sh
 scp FILE personal-laptop:transfer/

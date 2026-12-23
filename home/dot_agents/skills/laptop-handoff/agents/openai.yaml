@@ -1,0 +1,6 @@
+interface:
+  display_name: "Laptop handoff"
+  short_description: "Hand Mac work to an agent on the personal laptop, or pick it up there"
+  default_prompt: "Use $laptop-handoff to continue a handoff from the Mac."
+policy:
+  allow_implicit_invocation: true
