@@ -41,7 +41,7 @@ ssh personal-laptop 'Get-ChildItem $HOME'
 ssh personal-laptop 'wsl -d Ubuntu --shell-type login -- gh --version'
 ```
 
-Linux commands run as the default user `thp728`. `--shell-type login` runs them in zsh as a login shell, so `.zprofile` puts Homebrew's and mise's tools on PATH. `bash -lc` skips `.zprofile` and finds none of them. That puts three shells in one line: this Mac's, PowerShell, then zsh. PowerShell fills in `$VAR` inside double quotes before zsh sees it, and `wsl.exe` joins its arguments into one line, which can drop nested quotes. Once a command needs quotes, pipes or `$` inside Linux, pass it as base64, which no shell along the way can mangle:
+Linux commands run as the default user `thp728`. `--shell-type login` runs them in zsh as a login shell, so `.zprofile` puts Homebrew's and mise's tools on PATH. `bash -lc` skips `.zprofile` and finds none of them. That puts three shells in one line: this Mac's, PowerShell, then zsh. PowerShell fills in `$VAR` inside double quotes before zsh sees it, and turns a bare `~` into the Windows home, so write a Linux home path as a single-quoted `'$HOME/...'`, which PowerShell leaves alone. `wsl.exe` also joins its arguments into one line, which can drop nested quotes. Once a command needs quotes, pipes or `$` inside Linux, pass it as base64, which no shell along the way can mangle:
 
 ```sh
 b64=$(printf '%s' 'echo "$HOME"; gh auth status' | base64 | tr -d '\n')
