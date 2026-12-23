@@ -58,7 +58,7 @@ I run many agent threads in parallel and come back to each one cold, having forg
 {{- end }}
 {{- if .notesVault }}
 - My {{ if .work }}work {{ end }}notes vault is `{{ .notesVault }}`.
-  {{- if .notesIndex }} For my projects, past decisions and career context, start at `{{ .notesIndex }}` and follow its links.{{ else }} Search it for my projects, past decisions and career context.{{ end }}
+  {{- if .notesIndex }} For my projects, past decisions, and promotion and contribution evidence, start at `{{ .notesIndex }}` and follow its links.{{ else }} Search it for my projects, past decisions, and promotion and contribution evidence.{{ end }}
   {{- if stat (joinPath .notesVault "AGENTS.md") }} The vault's own `AGENTS.md` has the rules for searching it and writing to it.{{ end }} Write there only when I ask.
 {{- if and .work .notesDaily .personalVault }}
 - When I say "note this" in any thread, first decide whether it's work or personal. If you can't tell, ask me. A work note goes in as one line under `## Capture` in today's daily note in the work vault (`{{ .notesDaily }}/<YYYY-MM-DD>.md`), with the project name and the thread's link. If today's note doesn't exist yet, create it as that folder's `AGENTS.md` describes. A personal note becomes an agent capture in Life OS, as the Capture section of its `system/operating-guidelines.md` describes. A personal action becomes a Todoist task, made through Life OS's Todoist tool.
