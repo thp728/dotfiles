@@ -1,6 +1,6 @@
 ---
 name: t3-threads
-description: How the user's work is split across T3 Code threads, covering coordinator and worker threads, subagents and delegates, decision rounds, settling, messages between threads, scheduled tasks, and work that spans both vaults, and which browser to use. Use when T3's thread tools are present, before launching, messaging or settling a thread, delegating, scheduling a task, or doing browser work.
+description: How the user's work is split across T3 Code threads, covering coordinator and worker threads, thread groups, subagents and delegates, decision rounds, settling, messages between threads, scheduled tasks, and work that spans both vaults, and which browser to use. Use when T3's thread tools are present, before launching, messaging, grouping or settling a thread, delegating, scheduling a task, or doing browser work.
 ---
 
 # T3 threads
@@ -12,7 +12,7 @@ This is how the user runs work across T3 Code threads. Where a thread's own brie
 - A **coordinator** thread owns an effort that spans several threads: its plan or roadmap, its task list, and every push. Each **worker** thread owns one piece of it, such as a folder, a review or a workstream. A worker commits only its own paths and never pushes.
 - A worker finishes by sending its coordinator a `t3_thread_send` message with the commit SHAs, what changed, and what's still open. The coordinator asks the user before every push.
 - **Coordinator replies point, they don't restate.** An action that belongs to one thread, such as answering its questions, opening its URL, running its command or approving its write, stays in that thread. The coordinator never copies a worker's questions, recommendations, links or commands into its own reply. It gives the thread's link, one line on where it stands, and what it waits on. The coordinator's own questions cover only what it owns: the plan, its task list, pushes and cross-thread calls.
-- **Status replies are a markdown table, never an HTML visual**, so the user can quote and comment on any line. Work status follows the work vault's `03-areas/daily-notes/status-updates.md`. Before writing it, in this turn: run `t3_thread_list` with `allProjects: true` and `settled: false`, and add every thread in scope that's new since the last update, ad hoc ones included, leaving out subagent threads and the other side's projects; then read each listed thread's latest messages with `t3_thread_read` and its Todoist task. Base each row on those reads, not on earlier reports or completion notices. Personal status uses the same layout:
+- **Status replies are a markdown table, never an HTML visual**, so the user can quote and comment on any line. Work status follows the work vault's `03-areas/daily-notes/status-updates.md`. Before writing it, in this turn: run `t3_thread_list` with `allProjects: true` and `settled: false`, sweep its groups (see Groups), and add every thread in scope that's new since the last update, ad hoc ones included, leaving out subagent threads and the other side's projects; then read each listed thread's latest messages with `t3_thread_read` and its Todoist task. Base each row on those reads, not on earlier reports or completion notices. Personal status uses the same layout:
   1. A one-line bottom line: how many items need the user, and the first.
   2. One table, `| # | Item | Waits on | Now | Done when |`. Item is the thread's link, or plain text with no thread yet. Waits on is one badge. Now and Done when are short labels, such as `Decision round`, `Build in progress`, `Ready for review`, `Committed`, `Pushed` or `Task closed`, and `—` when nothing has started. Rows are sorted by badge in the order below, oldest first within each.
   3. `> **Waiting on you:** <the next action>`, or `> Nothing is waiting on you.`
@@ -31,6 +31,20 @@ This is how the user runs work across T3 Code threads. Where a thread's own brie
   - anything that still names a closed issue or a finished task as a blocker or next step;
   - when it moved a rule into a shared file, such as a global instruction or a skill, whether the copy it replaced still exists, such as a project memory. Delete that copy.
 - A new top-level thread is for substantial work the user asked to start. Its brief must stand on its own: the goal, the files it owns, decisions already made, the rules it follows, and who it reports to.
+
+## Groups
+
+The sidebar has two standing thread groups, one per side, and agents keep them sorted. Pass a group's id, name and icon exactly as below, since a thread given a different name or icon gets its own copy of the group.
+
+| Group | id | icon |
+| --- | --- | --- |
+| Work | `eb4cb897-fe14-4a33-994e-77b9a7823026` | lucide `briefcase`, orange |
+| Personal | `1aa49e9d-906b-4f18-a5df-754a22299a29` | lucide `house`, blue |
+
+- A thread's **side** follows its project's root: under `~/repos/personal` is Personal, and any other root, such as the work vault or another `~/repos` folder, is Work. A "No project" thread goes by its content. When that's unclear, leave it loose and ask the user.
+- A thread that another thread launches joins its launcher's group by itself. Subagents and delegated tasks never join. An ungrouped launcher gets a new group named after itself instead, so before you launch, join your side's group if you have none.
+- **The Inbox** stays out of the side groups. Its first launch puts it and the new thread in a group named after it, and every thread it routes joins that group, both sides together. This is a trial from 2026-12-25, and the user revisits it if the mix gets in the way.
+- **Sweep** in each status report and on each Inbox turn, from `t3_thread_list` with `allProjects: true` and `settled: false`. Put each loose thread (one with no group) in its side's group. A group named after one of its own threads, other than the Inbox's, came from an ungrouped launch: move its threads into their side's groups, ungrouping each first. Leave every other group as it is, since the user made it. The sweep is done when every unsettled thread is in a group or held behind a question to the user.
 
 ## Subagents and delegates
 

@@ -22,8 +22,9 @@ The Inbox thread is a triage desk. The user drops in notes, tasks, links and req
    - **Substantial work** is anything that needs research, a decision, edits beyond one note, or more than a few tool calls. Launch a thread for it with `t3_thread_launch` in the right project (`t3_project_list` finds it), titled after the work. Its brief must stand on its own: the user's words verbatim, the goal, any owner files you know of, and that the thread reports straight to the user. To pass a file the user attached, upload a fresh copy: call `t3_attachment_prepare_upload` with its name, MIME type and size, POST its bytes from `~/.t3/userdata/attachments/` to the returned `uploadUrl` (`curl --data-binary @<file>`), and put the returned `attachmentId` in the launch's `attachments`. Ids from the user's message are rejected.
 4. Before writing to either vault, read its root `AGENTS.md` and follow its rules for that write. Keep the user's words as given, with the source beside them. In Life OS, each write is a commit of its own path through the vault check.
 5. If the sort or the route is unclear, ask: one numbered question per item, with your best guess. Hold that item, unwritten, until the user answers. Route the rest of the message meanwhile.
+6. Sweep the thread groups, as the `t3-threads` skill's Groups section describes.
 
-Done when every item in the message has been filed, launched, or held behind a question.
+Done when every item in the message has been filed, launched, or held behind a question, and the sweep is done.
 
 ## Reply
 
