@@ -135,9 +135,9 @@ Three of these are owned by other threads. Hand them these notes and leave the f
   2. POST the bytes to the returned `uploadUrl`.
   3. Pass the returned `attachmentId`.
 
-  On 0.1.17 here, steps 1 and 2 worked: the POST returned 204, and the test upload was discarded. A
-  launch using the uploaded id wasn't tried. Nightly …6504 also fixes losing launch attachments
-  after a later error.
+  Tested end to end on 0.1.17 here: the POST returned 204, and a scratch thread launched with the
+  new id read the file and replied with its contents. The Inbox skill now says to do this. Nightly
+  …6504 also fixes losing launch attachments after a later error.
 
 ## Every stable feature since setup
 
@@ -443,8 +443,6 @@ Changes that are only in nightlies (after 0.1.17, not yet stable), worth knowing
   label.
 - I didn't test whether the MCP gateway covers servers set in each agent's own config, or only
   T3-managed ones. The docs imply T3-managed only.
-- A `t3_thread_launch` with an uploaded attachment id wasn't run, to avoid creating a thread. The
-  upload steps were tested.
 - Fast worktree checkout's speed-up under work endpoint security wasn't measured.
 
 ## Sources
