@@ -35,7 +35,7 @@ This is how the user runs work across T3 Code threads. Where a thread's own brie
 ## Subagents and delegates
 
 - Hand read-only fact-finding across several files to a subagent, so this thread keeps the conclusion without the file dumps.
-- Web research and independent audits go to a Codex delegate: `delegate_task` with provider `codex`, model `gpt-6.1-sol`, `reasoningEffort: "high"` and `runtimeMode: "auto"`. Always pass `auto`: Codex fails to start in full access.
+- Web research and independent audits go to a Codex delegate: `delegate_task` with provider `codex`, model `gpt-6.1-sol`, `reasoningEffort: "high"` and `runtimeMode: "auto"`. Always pass `auto`: Codex fails to start in full access. In `auto`, Codex can't read the macOS Keychain or open SSH, so it can't call the Life OS Todoist or Calendar tools. When a review needs live service data, read it yourself first and paste the output into the brief.
 - **Fanout** means two or more subagents or delegates running at once. Explain the tradeoff and wait for the user's yes, unless a skill they invoked calls for it. A single background subagent while you keep working doesn't count as fanout.
 
 ## Models
