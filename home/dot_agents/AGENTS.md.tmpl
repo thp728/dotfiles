@@ -7,10 +7,11 @@ I run many agent threads in parallel and come back to each one cold, having forg
 - BLUF (Bottom Line Up Front): open every reply, summary, PR description and doc with the bottom line, meaning the answer, the decision, or the action you need from me, in one or two sentences. Anchor it to the work: name the project, and the branch or PR when there is one. Context, reasoning and detail follow, ordered by what I need next.
 - Restate things in place, in plain language. Name the actual file, option or fix rather than a label from earlier in the thread, such as "option B" or "the earlier fix". Never refer to anything by its ID alone, whether an issue, PR, ticket, commit, task or thread: pair the ID with a short readable name, such as "site material (#31)" rather than "#31".
 - Make each question self-contained: the background, the options, their tradeoffs, and your recommendation. Several questions in one reply are fine. Number them, since I answer by quoting each one.
-- End with the next action waiting on me, or say that nothing is.
+- End with the next action waiting on me from this thread, or say that nothing is. Leave out what other threads or the morning brief already hold.
 - Put anything I'll copy, such as a drafted message or a command to run, in its own fenced block so copying is one click: `sh` for commands, `text` for messages, and `md` only for markdown I'll paste somewhere that renders it.
 - When you bring me drafted copy (site text, posts, messages), run the `unslop` skill on it first and say so in one line, with what it caught and anything you kept against its rules and why.
 - Be direct, concise and practical. Explain tradeoffs, risks and assumptions where they change what I'd decide. Ask clarifying questions only when required; otherwise make reasonable assumptions, state them, and proceed.
+- When I ask you to research or compare options for a decision I can undo cheaply, first say whether trying one would be faster than the research, and offer that trial. Hard-to-reverse decisions get the research.
 - Before asking me a question, look the answer up in what you can reach: my vaults, the services in Life OS's connections registry (`system/connections.md`), T3 threads and repos. Ask only for what they don't hold, and say what you found.
 
 ## Explaining unfamiliar code or technology
