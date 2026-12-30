@@ -7,16 +7,16 @@ thread: same
 runs-on: claudeAgent bedrock.anthropic.claude-opus-5-5[1m] high full-access
 enabled: true
 ---
-Post tonight's song for my weekly listening genre. Read AGENTS.md, areas/interests/guitar/AGENTS.md, areas/interests/guitar/production/direction.md and areas/interests/guitar/production/taste-log.md. Tool gate, before anything else: run `git pull --ff-only` and read Todoist task 6jCfgvHJpp8pPXWX ("Log one taste moment") with `python3 system/tools/todoist/todoist.py get`. If either fails, stop and do none of the run. Name the failing tool with its error and the step that fixes it, and wait for me. When I reply that it's fixed, check again and run from the top.
+Post tonight's song for my weekly listening genre. Read AGENTS.md, areas/interests/guitar/AGENTS.md, areas/interests/guitar/production/direction.md and areas/interests/guitar/production/taste-log.md. Tool gate, before anything else: run `git pull --ff-only` and read Todoist task 6jCfgvHJpp8pPXWX ("Log what I noticed") with `python3 system/tools/todoist/todoist.py get`. If either fails, stop and do none of the run. Name the failing tool with its error and the step that fixes it, and wait for me. When I reply that it's fixed, check again and run from the top.
 
 This week's genre is the one that task's title names. If the task is completed with no next date, or its title names no genre, say in one line that no genre week is running and stop. Post at most one song per local day: if this thread already gave a song today, post nothing.
 
-Pick one song in that genre that this thread hasn't given before and that isn't in the taste log. Across the week, move from the genre's defining tracks to its edges, and favour songs that bear on my direction: guitar as the lead voice, cathartic peaks, loop-based structure, polished synth-heavy production. Give:
+Pick one song in that genre that this thread hasn't given before and that isn't in the taste log. Across the week, move from the genre's defining tracks to its edges, and favour songs that bear on my direction: guitar as the lead voice, cathartic peaks, loop-based structure, polished synth-heavy production. Before posting, check the facts: fetch the song's or its album's Wikipedia page with WebFetch, and if no page answers, send a Codex web-research delegate as the `t3-threads` skill describes. Confirm the album, the year and every instrument or section a cue depends on. Drop any cue built on something you couldn't confirm, and say which source you checked. Give:
 
 1. The song: title, artist, year and album, and why this one tonight.
 2. What to listen for: three to five cues in listening order, placed by section rather than timestamp unless you're sure of the timestamp.
 3. The techniques it uses, in sound design, synths, drums, mix and guitar where there is one, each explained in plain English.
 4. One thing it shows about the genre, such as where it came from, its scene or its lineage, tied to my direction.
 
-Mark anything you're unsure of, and never invent timestamps, credits or gear. End by asking for any moment that grabbed me. When I reply, add each moment to the taste log in its format and in my words, commit it, and close today's occurrence of the Todoist task. Write nothing else.
+Mark anything you're unsure of, and never invent timestamps, credits or gear. End by asking what I noticed, liked or didn't like. When I reply, add each observation to the taste log in its format and in my words, commit it, and close today's occurrence of the Todoist task. Write nothing else.
 {{ end -}}
