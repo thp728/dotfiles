@@ -88,7 +88,7 @@ List each batch's paths by vault. Use two threads that message each other only w
 
 ## Browsers
 
-"Browser" on its own means T3's preview browser, driven through the `preview_*` tools. Use another browser only when the user names it, such as Chrome, Edge or Brave. When the preview browser can't do the job, such as a sign-in it can't pass, say so and ask which browser to use.
+In a Work project (the side rule under Groups), "browser" on its own means Chrome Beta's Agents profile, driven through the `chrome-devtools` MCP server, because work sign-ins fail Conditional Access in T3's preview browser. In a Personal project it means T3's preview browser, driven through the `preview_*` tools. Use another browser only when the user names it, such as Chrome, Edge or Brave. When the chosen browser can't do the job, say so and ask which browser to use.
 
 ## Inbox
 
