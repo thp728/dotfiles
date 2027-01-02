@@ -90,6 +90,8 @@ List each batch's paths by vault. Use two threads that message each other only w
 
 In a Work project (the side rule under Groups), "browser" on its own means Chrome Beta's Agents profile, driven through the `chrome-devtools` MCP server, because work sign-ins fail Conditional Access in T3's preview browser. In a Personal project it means T3's preview browser, driven through the `preview_*` tools. Use another browser only when the user names it, such as Chrome, Edge or Brave. When the chosen browser can't do the job, say so and ask which browser to use.
 
+T3's preview browser changes only the viewport size, not touch or hover media. For a touch check in a Personal project, such as `(hover: none)` or a tap's sticky `:hover`, use Chrome Beta's `chrome-devtools` `emulate` with `viewport: '<w>x<h>x<dpr>,mobile,touch'`. If that server can't connect, run headless Chrome through `playwright-core` with `channel: 'chrome'` and a context with `isMobile: true, hasTouch: true`, and say which you used (dev, 2027-01-02).
+
 ## Inbox
 
 The pinned Inbox thread, in "No project", routes whatever the user drops into it. Its rules are in the `inbox` skill.
